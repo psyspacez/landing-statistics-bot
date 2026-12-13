@@ -2,7 +2,7 @@
 const habits = [
   {
     name: "Вода",
-    icon: "💧",
+    icon: "drop",
     color: "#1975ba",
     light: "#e1f1ff",
     goal: 8,
@@ -10,7 +10,7 @@ const habits = [
   },
   {
     name: "Витамины",
-    icon: "💊",
+    icon: "pill",
     color: "#bc5a26",
     light: "#fdf0e3",
     goal: 1,
@@ -18,15 +18,15 @@ const habits = [
   },
   {
     name: "Чтение",
-    icon: "📚",
+    icon: "book",
     color: "#7851b0",
     light: "#f0e9fb",
     goal: 1,
-    values: [1, 0, 1, 1, 1, 0, 1],
+    values: [1, 0, 1, 1, 1, 0, 0],
   },
   {
     name: "Кофе",
-    icon: "☕",
+    icon: "coffee",
     color: "#935d40",
     light: "#f6ebe5",
     goal: 2,
@@ -87,8 +87,8 @@ function build() {
   habits.forEach((h, i) => {
     const name = document.createElement("div");
     name.className = "habit";
-    name.style.setProperty("--light", h.light);
-    name.innerHTML = `<i aria-hidden="true">${h.icon}</i>${h.name}`;
+    name.style.setProperty("--color", h.color);
+    name.innerHTML = `<svg aria-hidden="true"><use href="#${h.icon}"/></svg>${h.name}`;
     grid.append(name);
     for (let d = weekStart; d <= today; d++) {
       const button = document.createElement("button");
@@ -155,7 +155,9 @@ function render() {
       "cell" +
       (checked ? " checked" : count ? " partial" : "") +
       (d === selected ? " selected" : "");
-    button.textContent = checked ? "✓" : count || "–";
+    if (checked)
+      button.innerHTML = '<svg aria-hidden="true"><use href="#tick"/></svg>';
+    else button.textContent = count || "–";
     button.setAttribute(
       "aria-label",
       `${h.name}, ${d} июня, ${count} из ${h.goal}`,
@@ -172,9 +174,13 @@ function render() {
       `${h.name} · ${n} из ${h.goal}`;
     minus.disabled = n === 0;
   }
+  const read = Boolean(values[2][today - 1]);
+  $("reading").setAttribute("aria-pressed", read);
+  $("read-label").textContent = read ? "Прочитано" : "Чтение";
   const water = values[0][today - 1];
+  glasses.forEach((glass, i) => glass.classList.toggle("filled", i < water));
   $("water").textContent = `Вода — ${water} из 8 стаканов`;
-  $("message").textContent = water >= 8 ? "✅ Всё выполнено" : "🌿 Напоминание";
+  $("message").textContent = water >= 8 ? "Цель достигнута" : "Напоминание";
   document.querySelector('[data-water="-1"]').disabled = water === 0;
   renderMonth();
 }
@@ -200,5 +206,50 @@ for (const button of document.querySelectorAll("[data-water]")) {
     update(0, today, action === "goal" ? Math.max(8, n) : n + Number(action));
   };
 }
+const row = document.querySelector(".glasses");
+row.innerHTML =
+  '<svg viewBox="0 0 24 28"><path d="M4 4h16l-2 20H6Z"/><path d="M5 10h14"/></svg>'.repeat(
+    habits[0].goal,
+  );
+const glasses = Array.from(row.children);
+$("reading").onclick = () => {
+  counter = null;
+  update(2, today, 1 - values[2][today - 1]);
+};
+const tabs = document.querySelector(".tabs");
+function showExample(id) {
+  for (const button of tabs.children) {
+    const active = button.dataset.page === id;
+    button.setAttribute("aria-pressed", active);
+    $(button.dataset.page).hidden = !active;
+  }
+}
+for (const button of tabs.children) {
+  button.onclick = () => {
+    showExample(button.dataset.page);
+    history.replaceState(null, "", "#" + button.dataset.page);
+  };
+}
+// Keep the previous landing page's public section links usable.
+function route() {
+  const id = location.hash.slice(1);
+  if (!["start", "reminders", "week", "stats"].includes(id)) return;
+  showExample(id === "start" ? "reminders" : id);
+  $("start").scrollIntoView();
+}
+for (const link of document.querySelectorAll("nav a:not([href='#faq'])")) {
+  link.onclick = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    route();
+    $("start").focus({ preventScroll: true });
+  };
+}
+window.addEventListener("hashchange", route);
 build();
 reset();
+tabs.hidden = $("reading").hidden = false;
+showExample("reminders");
+route();

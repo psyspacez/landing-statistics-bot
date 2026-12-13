@@ -8,7 +8,7 @@
       name="description"
       content="Отмечайте привычки за любой день, настраивайте напоминания и смотрите статистику за месяц. Попробуйте трекер прямо на странице."
     />
-    <meta name="theme-color" content="#f1f7f4" />
+    <meta name="theme-color" content="#fcfbf4" />
     <meta property="og:title" content="Привычки — трекер в Telegram" />
     <meta
       property="og:description"
@@ -28,227 +28,323 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
-    <link rel="icon" href="./assets/avatar.jpg" />
-    <link rel="stylesheet" href="./style.css" />
-    <script defer src="./demo.js"></script>
+    <link rel="icon" href="./assets/mark.svg" />
+    <link
+      rel="preload"
+      href="./assets/fonts/brygada-1918-cyrillic-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/onest-cyrillic-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./style.css?v=3" />
+    <script defer src="./demo.js?v=3"></script>
   </head>
-  <body>
+  <body id="top">
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <symbol id="plane" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M21.98 3.21c.9-.38 1.53.12 1.34 1.22l-3.54 16.68c-.14.75-.82 1-1.49.54l-7.9-5.8c-.87-.64-.68-1.18-.19-1.66l8.4-8c.3-.29-.02-.44-.43-.19L7.32 12.79c-.7.43-1.32.53-2.24.25l-4.14-1.3c-.91-.3-.95-.94.14-1.38z"
+        />
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path
+          d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1zm0 0v14"
+        />
+      </symbol>
+      <symbol id="drop" viewBox="0 0 24 24">
+        <path d="M12 2C10 6 5 10 5 14a7 7 0 1 0 14 0c0-4-5-8-7-12Z" />
+      </symbol>
+      <symbol id="pill" viewBox="0 0 24 24">
+        <path d="M4.6 12.5a5 5 0 0 0 7 7l8-8a5 5 0 0 0-7-7zM8.5 8.5l7 7" />
+      </symbol>
+      <symbol id="coffee" viewBox="0 0 24 24">
+        <path
+          d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"
+        />
+      </symbol>
+    </svg>
     <a class="skip" href="#main">К содержанию</a>
-    <header id="top">
+    <header>
       <div class="wrap bar">
         <a class="brand" href="#top"
           ><img
-            src="./assets/avatar.jpg"
-            width="40"
-            height="40"
+            src="./assets/mark.svg"
+            width="38"
+            height="38"
             alt=""
           />Привычки</a
         >
         <nav aria-label="Основное меню">
-          <a href="#start">Как начать</a>
-          <a href="#reminders">Напоминания</a>
+          <a href="#start">Как это работает</a>
+          <a href="#stats">Статистика</a>
           <a href="#faq">Вопросы</a>
-          <a class="outline" href="https://t.me/cstatisticsapp"
-            >Открыть бота <span aria-hidden="true">↗</span></a
-          >
         </nav>
+        <a class="outline" href="https://t.me/cstatisticsapp"
+          >Открыть бота <svg aria-hidden="true"><use href="#external" /></svg
+        ></a>
       </div>
     </header>
     <main id="main">
-      <section class="wrap hero" aria-labelledby="title">
-        <div>
-          <h1 id="title">
-            Отмечайте<br />
-            привычки<br />
-            в&nbsp;Telegram
-          </h1>
-          <p>
-            Задайте дневную норму, выберите время напоминаний и отмечайте
-            результат прямо в чате с ботом.
-          </p>
-          <div class="actions">
-            <a class="button" href="https://t.me/cstatisticsapp?start=landing"
-              >Запустить бота</a
-            >
-            <a class="button secondary" href="#start">Как это работает</a>
-          </div>
-        </div>
-        <div class="panel week" aria-label="Интерактивный пример недели">
-          <div class="landscape">
-            <span id="date">Воскресенье, 28 июня</span>
-            <strong id="score" aria-live="polite">Выполнено 2 из 4</strong>
-            <progress
-              id="progress"
-              max="4"
-              value="2"
-              aria-label="Привычки за выбранный день"
-            ></progress>
-          </div>
-          <div id="grid">
-            <noscript>Включите JavaScript, чтобы попробовать трекер.</noscript>
-          </div>
-          <div class="caption">
-            <span>Нажмите на ячейку, чтобы изменить отметку.</span
-            ><button id="reset">Сбросить</button>
-          </div>
-        </div>
-      </section>
-      <section id="start" class="white">
+      <section class="hero" aria-labelledby="title">
         <div class="wrap">
-          <h2>Первый запуск</h2>
-          <p>Всё работает внутри Telegram. Достаточно вашего аккаунта.</p>
-          <ol class="steps">
-            <li>
-              <h3>Откройте бота</h3>
-              <p>
-                Перейдите в
-                <a href="https://t.me/cstatisticsapp">@cstatisticsapp</a>,
-                нажмите «Старт», затем «Открыть привычки».
-              </p>
-            </li>
-            <li>
-              <h3>Добавьте привычку</h3>
-              <p>
-                Нажмите «+», введите название и выберите значок. Например,
-                «Чтение».
-              </p>
-            </li>
-            <li>
-              <h3>Задайте норму</h3>
-              <p>
-                Оставьте галочку для чтения или выберите единицу и количество
-                для счётчика, например 8 стаканов воды.
-              </p>
-            </li>
-            <li>
-              <h3>Отметьте результат</h3>
-              <p>
-                Нажмите на день в строке привычки. Если вчера забыли поставить
-                отметку, её можно добавить сегодня.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-      <section id="reminders" class="wrap feature">
-        <div>
-          <h2>Отметки прямо в&nbsp;чате</h2>
-          <p>
-            Нажмите на название привычки и включите напоминание. Выберите время
-            и дни недели. Если норма уже выполнена, бот не побеспокоит.
-          </p>
-          <p>
-            Выпили стакан воды? Нажмите «+1». Ошиблись — нажмите «−1». Галочка
-            отмечает всю норму.
-          </p>
-          <a
-            class="text-link"
-            href="https://t.me/cstatisticsapp?start=test_reminder"
-            >Получить тестовое напоминание через минуту
-            <span aria-hidden="true">↗</span></a
-          >
-        </div>
-        <div class="chat" aria-label="Пример напоминания в Telegram">
-          <div class="bubble">
-            <div class="identity">
-              <img
-                src="./assets/avatar.jpg"
-                width="30"
-                height="30"
-                alt=""
-              />Привычки <span>Пример сообщения</span>
-            </div>
-            <strong id="message">🌿 Напоминание</strong>
-            <div id="water" aria-live="polite">Вода — 5 из 8 стаканов</div>
-          </div>
-          <div class="controls">
-            <button data-water="-1" aria-label="Убрать стакан">−1</button>
-            <button data-water="goal" aria-label="Отметить всю норму воды">
-              ✓ Вода
-            </button>
-            <button data-water="1" aria-label="Добавить стакан">+1</button>
-          </div>
-        </div>
-      </section>
-      <section class="white" id="stats">
-        <div class="wrap feature">
-          <div>
-            <h2>Весь месяц на&nbsp;карте</h2>
+          <div class="intro">
+            <h1 id="title">Привычки<br />в своём ритме</h1>
             <p>
-              В разделе «Статистика» можно посмотреть все привычки вместе или
-              выбрать одну. Чем темнее день, тем больше выполнено.
+              Отмечайте привычки прямо в&nbsp;Telegram. Бот напомнит о&nbsp;них
+              в&nbsp;нужное время и&nbsp;покажет прогресс за&nbsp;месяц.
+            </p>
+            <a class="cta" href="https://t.me/cstatisticsapp?start=landing"
+              ><svg aria-hidden="true"><use href="#plane" /></svg>Открыть в
+              Telegram</a
+            >
+          </div>
+        </div>
+        <div class="scene">
+          <img
+            class="art"
+            src="./assets/reading.webp"
+            width="1860"
+            height="846"
+            fetchpriority="high"
+            alt=""
+          />
+          <button
+            class="read"
+            id="reading"
+            aria-pressed="false"
+            aria-label="Чтение, отметить в примере за 28 июня"
+            hidden
+          >
+            <span class="book"
+              ><svg aria-hidden="true"><use href="#book" /></svg
+            ></span>
+            <span
+              ><small>Пример напоминания</small
+              ><strong id="read-label">Чтение</strong></span
+            >
+            <svg class="check" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="m8 16 5 5 11-11" pathLength="1" />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <section class="tour wrap" aria-labelledby="start">
+        <h2 id="start" tabindex="-1">Как это работает</h2>
+        <div
+          class="tabs"
+          aria-label="Интерактивные примеры"
+          role="group"
+          hidden
+        >
+          <button data-page="reminders" aria-pressed="true">Напоминания</button>
+          <button data-page="week" aria-pressed="false">Неделя</button>
+          <button data-page="stats" aria-pressed="false">Месяц</button>
+        </div>
+        <noscript
+          >Включите JavaScript, чтобы попробовать интерактивные
+          примеры.</noscript
+        >
+        <section class="example" id="reminders">
+          <div class="story">
+            <h3>Отмечайте прямо в&nbsp;чате</h3>
+            <p>
+              Выпили стакан воды? Нажмите «+1» под сообщением бота. Если
+              ошиблись, нажмите «−1». Галочка отмечает всю дневную норму.
             </p>
             <p>
-              Выберите дату, чтобы увидеть записи за этот день. Из карточки дня
-              можно перейти к нужной неделе и исправить отметку.
+              Для каждой привычки выберите время и&nbsp;дни недели. Если цель
+              уже достигнута, бот пропустит напоминание.
             </p>
             <a
-              class="text-link"
-              href="https://t.me/cstatisticsapp?start=landing"
-              >Открыть трекер в Telegram <span aria-hidden="true">↗</span></a
-            >
+              class="test"
+              href="https://t.me/cstatisticsapp?start=test_reminder"
+              >Попробовать напоминание в Telegram
+              <svg aria-hidden="true"><use href="#external" /></svg
+            ></a>
+            <p class="note">
+              Нажмите «Старт». Через минуту придёт тестовое сообщение. Оно не
+              изменит вашу статистику.
+            </p>
           </div>
-          <div class="panel month">
-            <div class="month-top">
-              <strong>Июнь 2026</strong><span>Пример статистики</span>
+          <div class="stage chat-stage">
+            <div class="chat">
+              <div class="bubble">
+                <div class="sender">
+                  <img
+                    src="./assets/avatar.jpg"
+                    width="32"
+                    height="32"
+                    alt=""
+                  />Привычки <span>14:00</span>
+                </div>
+                <strong id="message">Напоминание</strong>
+                <div id="water" aria-live="polite">Вода — 5 из 8 стаканов</div>
+                <div class="glasses" aria-hidden="true"></div>
+              </div>
+              <div class="controls">
+                <button data-water="-1" aria-label="Убрать стакан">−1</button>
+                <button data-water="goal" aria-label="Отметить всю норму воды">
+                  <svg aria-hidden="true"><use href="#tick" /></svg>Вода
+                </button>
+                <button data-water="1" aria-label="Добавить стакан">+1</button>
+              </div>
             </div>
-            <div id="calendar" aria-label="Пример карты за июнь"></div>
-            <div id="detail" aria-live="polite">Выберите день на карте</div>
+            <p class="hint">Попробуйте добавить стакан в примере</p>
           </div>
-        </div>
+        </section>
+        <section class="example" id="week">
+          <div class="story">
+            <h3>Вспомнили про&nbsp;вчера?</h3>
+            <p>
+              Выберите день в строке привычки, даже если он уже прошёл. Для
+              чтения достаточно галочки, а для воды и кофе пригодится счётчик.
+            </p>
+            <p>
+              Попробуйте изменить запись. Отметки из примеров в чате и календаре
+              связаны между собой.
+            </p>
+          </div>
+          <div class="stage diary">
+            <div class="sheet">
+              <div class="landscape">
+                <span id="date"></span
+                ><strong id="score" aria-live="polite"></strong>
+                <progress
+                  id="progress"
+                  max="4"
+                  value="2"
+                  aria-label="Привычки за выбранный день"
+                ></progress>
+              </div>
+              <div id="grid"></div>
+              <div class="caption">
+                <span>Нажмите на ячейку</span
+                ><button id="reset">Сбросить</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="example" id="stats">
+          <div class="story">
+            <h3>Весь месяц на&nbsp;виду</h3>
+            <p>
+              Чем темнее день, тем ближе вы к дневной цели. Нажмите на дату,
+              чтобы увидеть свои отметки.
+            </p>
+            <p>
+              В разделе «Статистика» можно посмотреть все привычки сразу или
+              выбрать одну. Из карточки дня легко перейти к нужной неделе и
+              исправить запись.
+            </p>
+          </div>
+          <div class="stage diary">
+            <div class="sheet month">
+              <div class="month-top">
+                <strong>Июнь 2026</strong><span>Пример статистики</span>
+              </div>
+              <div id="calendar" aria-label="Пример карты за июнь"></div>
+              <div id="detail" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
       </section>
-      <section id="faq" class="wrap feature">
-        <h2>Частые вопросы</h2>
-        <div class="questions">
-          <details>
-            <summary>Можно ли пользоваться бесплатно?</summary>
-            <p>
-              Да. Для привычек, напоминаний и статистики нужна только учётная
-              запись Telegram.
-            </p>
-          </details>
-          <details>
-            <summary>Как исправить запись за прошлую неделю?</summary>
-            <p>
-              Перейдите к нужной неделе стрелками или откройте календарь.
-              Нажмите на дату в строке привычки, чтобы убрать галочку или
-              изменить число.
-            </p>
-          </details>
-          <details>
-            <summary>В каком часовом поясе придёт напоминание?</summary>
-            <p>
-              Бот использует часовой пояс устройства на момент сохранения. Если
-              после поездки время изменилось, откройте настройки привычки и
-              сохраните их заново.
-            </p>
-          </details>
-          <details>
-            <summary>Кто видит мои привычки?</summary>
-            <p>
-              У каждого аккаунта Telegram свой трекер. Привычки и отметки
-              хранятся на сервере отдельно для каждого пользователя. В
-              напоминаниях видны название и прогресс, учитывайте это при
-              настройке уведомлений.
-            </p>
-          </details>
-          <details>
-            <summary>Сохранятся ли отметки с этой страницы?</summary>
-            <p>
-              Нет. Все примеры работают только на этой странице и сбрасываются
-              после перезагрузки. Чтобы вести свой дневник,
-              <a href="https://t.me/cstatisticsapp?start=landing"
-                >запустите бота</a
-              >.
-            </p>
-          </details>
+      <section class="faq" id="faq">
+        <div class="wrap">
+          <h2>Частые вопросы</h2>
+          <div class="questions">
+            <details>
+              <summary>Как добавить первую привычку?</summary>
+              <p>
+                Откройте
+                <a href="https://t.me/cstatisticsapp?start=landing"
+                  >@cstatisticsapp</a
+                >, нажмите «Старт», затем «Открыть привычки». Нажмите «+»,
+                введите название и выберите значок.
+              </p>
+              <p>
+                Можно оставить галочку или задать норму, например 8 стаканов
+                воды в день. Чтобы изменить цель или включить напоминания,
+                нажмите на название привычки.
+              </p>
+            </details>
+            <details>
+              <summary>Можно ли пользоваться бесплатно?</summary>
+              <p>
+                Да. Для привычек, напоминаний и статистики нужна только учётная
+                запись Telegram.
+              </p>
+            </details>
+            <details>
+              <summary>Как исправить запись за прошлую неделю?</summary>
+              <p>
+                Перейдите к нужной неделе стрелками или откройте календарь.
+                Нажмите на дату в строке привычки, чтобы убрать галочку или
+                изменить число.
+              </p>
+            </details>
+            <details>
+              <summary>В каком часовом поясе придёт напоминание?</summary>
+              <p>
+                Бот использует часовой пояс устройства на момент сохранения.
+                Если после поездки время изменилось, откройте настройки привычки
+                и сохраните их заново.
+              </p>
+            </details>
+            <details>
+              <summary>Кто видит мои привычки?</summary>
+              <p>
+                У каждого аккаунта Telegram свой трекер. Привычки и отметки
+                хранятся на сервере отдельно для каждого пользователя. В
+                напоминаниях видны название и прогресс, учитывайте это при
+                настройке уведомлений.
+              </p>
+            </details>
+            <details>
+              <summary>Сохранятся ли отметки с этой страницы?</summary>
+              <p>
+                Нет. Все примеры работают только на этой странице и сбрасываются
+                после перезагрузки. Чтобы вести свой дневник,
+                <a href="https://t.me/cstatisticsapp?start=landing"
+                  >запустите бота</a
+                >.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
     </main>
     <footer>
-      <div class="wrap bar">
-        <a href="#top">Привычки</a
-        ><a href="https://t.me/cstatisticsapp">@cstatisticsapp ↗</a>
+      <div class="wrap">
+        <div class="close">
+          <h2>С какой привычки начнёте?</h2>
+          <a class="cta" href="https://t.me/cstatisticsapp?start=landing"
+            ><svg aria-hidden="true"><use href="#plane" /></svg>Открыть в
+            Telegram</a
+          >
+        </div>
+        <div class="bar">
+          <a class="brand" href="#top"
+            ><img
+              src="./assets/mark.svg"
+              width="32"
+              height="32"
+              alt=""
+            />Привычки</a
+          ><a href="https://t.me/cstatisticsapp">@cstatisticsapp</a>
+        </div>
       </div>
     </footer>
   </body>
