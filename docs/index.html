@@ -8,7 +8,7 @@
       name="description"
       content="Отмечайте привычки за любой день, настраивайте напоминания и смотрите статистику за месяц. Попробуйте трекер прямо на странице."
     />
-    <meta name="theme-color" content="#fcfbf4" />
+    <meta name="theme-color" content="#f8fbfd" />
     <meta property="og:title" content="Привычки — трекер в Telegram" />
     <meta
       property="og:description"
@@ -31,20 +31,14 @@
     <link rel="icon" href="./assets/mark.svg" />
     <link
       rel="preload"
-      href="./assets/fonts/brygada-1918-cyrillic-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
       href="./assets/fonts/onest-cyrillic-wght-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=3" />
-    <script defer src="./demo.js?v=3"></script>
+    <link rel="stylesheet" href="./style.css?v=7" />
+    <script defer src="./demo.js?v=5"></script>
+    <script defer src="./motion.js?v=2"></script>
   </head>
   <body id="top">
     <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -101,7 +95,7 @@
       <section class="hero" aria-labelledby="title">
         <div class="wrap">
           <div class="intro">
-            <h1 id="title">Привычки<br />в своём ритме</h1>
+            <h1 id="title">Привычки<br />в Telegram</h1>
             <p>
               Отмечайте привычки прямо в&nbsp;Telegram. Бот напомнит о&nbsp;них
               в&nbsp;нужное время и&nbsp;покажет прогресс за&nbsp;месяц.
@@ -112,54 +106,16 @@
             >
           </div>
         </div>
-        <div class="scene">
-          <img
-            class="art"
-            src="./assets/reading.webp"
-            width="1860"
-            height="846"
-            fetchpriority="high"
-            alt=""
-          />
-          <button
-            class="read"
-            id="reading"
-            aria-pressed="false"
-            aria-label="Чтение, отметить в примере за 28 июня"
-            hidden
-          >
-            <span class="book"
-              ><svg aria-hidden="true"><use href="#book" /></svg
-            ></span>
-            <span
-              ><small>Пример напоминания</small
-              ><strong id="read-label">Чтение</strong></span
-            >
-            <svg class="check" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="m8 16 5 5 11-11" pathLength="1" />
-            </svg>
-          </button>
-        </div>
       </section>
       <section class="tour wrap" aria-labelledby="start">
-        <h2 id="start" tabindex="-1">Как это работает</h2>
-        <div
-          class="tabs"
-          aria-label="Интерактивные примеры"
-          role="group"
-          hidden
-        >
-          <button data-page="reminders" aria-pressed="true">Напоминания</button>
-          <button data-page="week" aria-pressed="false">Неделя</button>
-          <button data-page="stats" aria-pressed="false">Месяц</button>
-        </div>
-        <noscript
-          >Включите JavaScript, чтобы попробовать интерактивные
-          примеры.</noscript
-        >
+        <h2 id="start" tabindex="-1">Путь привычки</h2>
+        <p class="tour-intro">От напоминания к неделе и месяцу.</p>
+        <p class="demo-note">Примеры на этой странице не сохраняются.</p>
+        <noscript>Для интерактивных примеров включите JavaScript. Вы можете открыть бота и без них.</noscript>
+        <div class="journey">
         <section class="example" id="reminders">
           <div class="story">
-            <h3>Отмечайте прямо в&nbsp;чате</h3>
+            <h3>Напоминание</h3>
             <p>
               Выпили стакан воды? Нажмите «+1» под сообщением бота. Если
               ошиблись, нажмите «−1». Галочка отмечает всю дневную норму.
@@ -179,7 +135,7 @@
               изменит вашу статистику.
             </p>
           </div>
-          <div class="stage chat-stage">
+          <div class="stage chat-stage" hidden>
             <div class="chat">
               <div class="bubble">
                 <div class="sender">
@@ -207,7 +163,7 @@
         </section>
         <section class="example" id="week">
           <div class="story">
-            <h3>Вспомнили про&nbsp;вчера?</h3>
+            <h3>Неделя</h3>
             <p>
               Выберите день в строке привычки, даже если он уже прошёл. Для
               чтения достаточно галочки, а для воды и кофе пригодится счётчик.
@@ -217,7 +173,25 @@
               связаны между собой.
             </p>
           </div>
-          <div class="stage diary">
+          <div class="stage diary" hidden>
+          <button
+            class="read"
+            id="reading"
+            aria-pressed="false"
+            aria-label="Чтение, отметить в примере за 28 июня"
+            hidden
+          >
+            <span class="book"
+              ><svg aria-hidden="true"><use href="#book" /></svg
+            ></span>
+            <span
+              ><small>Пример напоминания</small
+              ><strong id="read-label">Чтение</strong></span
+            >
+            <svg class="check" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="m8 16 5 5 11-11" pathLength="1" />
+            </svg>
+          </button>
             <div class="sheet">
               <div class="landscape">
                 <span id="date"></span
@@ -239,7 +213,7 @@
         </section>
         <section class="example" id="stats">
           <div class="story">
-            <h3>Весь месяц на&nbsp;виду</h3>
+            <h3>Месяц</h3>
             <p>
               Чем темнее день, тем ближе вы к дневной цели. Нажмите на дату,
               чтобы увидеть свои отметки.
@@ -250,7 +224,7 @@
               исправить запись.
             </p>
           </div>
-          <div class="stage diary">
+          <div class="stage diary" hidden>
             <div class="sheet month">
               <div class="month-top">
                 <strong>Июнь 2026</strong><span>Пример статистики</span>
@@ -260,6 +234,7 @@
             </div>
           </div>
         </section>
+        </div>
       </section>
       <section class="faq" id="faq">
         <div class="wrap">
@@ -335,15 +310,23 @@
             Telegram</a
           >
         </div>
-        <div class="bar">
-          <a class="brand" href="#top"
-            ><img
-              src="./assets/mark.svg"
-              width="32"
-              height="32"
-              alt=""
-            />Привычки</a
-          ><a href="https://t.me/cstatisticsapp">@cstatisticsapp</a>
+        <div class="footer-info">
+          <div>
+            <a class="brand" href="#top"
+              ><img src="./assets/mark.svg" width="32" height="32" alt="" />Привычки</a
+            >
+            <p>Трекер привычек в Telegram с напоминаниями и статистикой.</p>
+          </div>
+          <nav aria-label="Разделы сайта">
+            <a href="#start">Как это работает</a>
+            <a href="#stats">Статистика</a>
+            <a href="#faq">Частые вопросы</a>
+          </nav>
+          <div class="footer-contact">
+            <a href="https://t.me/cstatisticsapp">@cstatisticsapp</a>
+            <a href="https://t.me/cstatisticsapp?start=test_reminder">Попробовать напоминание</a>
+            <a href="https://kwork.ru/user/touchfalls">Создатель сайта на Kwork</a>
+          </div>
         </div>
       </div>
     </footer>

@@ -216,40 +216,7 @@ $("reading").onclick = () => {
   counter = null;
   update(2, today, 1 - values[2][today - 1]);
 };
-const tabs = document.querySelector(".tabs");
-function showExample(id) {
-  for (const button of tabs.children) {
-    const active = button.dataset.page === id;
-    button.setAttribute("aria-pressed", active);
-    $(button.dataset.page).hidden = !active;
-  }
-}
-for (const button of tabs.children) {
-  button.onclick = () => {
-    showExample(button.dataset.page);
-    history.replaceState(null, "", "#" + button.dataset.page);
-  };
-}
-// Keep the previous landing page's public section links usable.
-function route() {
-  const id = location.hash.slice(1);
-  if (!["start", "reminders", "week", "stats"].includes(id)) return;
-  showExample(id === "start" ? "reminders" : id);
-  $("start").scrollIntoView();
-}
-for (const link of document.querySelectorAll("nav a:not([href='#faq'])")) {
-  link.onclick = (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-      return;
-    event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-    route();
-    $("start").focus({ preventScroll: true });
-  };
-}
-window.addEventListener("hashchange", route);
 build();
 reset();
-tabs.hidden = $("reading").hidden = false;
-showExample("reminders");
-route();
+$("reading").hidden = false;
+document.querySelectorAll(".stage").forEach((stage) => (stage.hidden = false));
